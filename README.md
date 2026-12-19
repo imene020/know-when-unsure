@@ -14,7 +14,7 @@ Citizen-science image streams are messy: people send blurry, dark or half-covere
 - **Triage model:** same CNN with three heads (species, image quality, tick vs not-a-tick), trained on 3,000 stream-like photos where experts marked poor photos and non-ticks. The species loss is used only on usable photos.
 - **Test stream:** 1,200 photos with 25% poor photos and 15% non-ticks. Every method answers only when its confidence is above a threshold set so that 95% of clean validation photos are answered. The triage model also routes photos to *"not a tick"* or *"please send a new photo"*.
 
-## Results (`python run_all.py`, ~6 min on CPU)
+## Results
 
 | method | answered | accuracy when answered | **silent errors** (share of all photos) | species given to non-ticks |
 |---|---|---|---|---|
@@ -29,8 +29,8 @@ Citizen-science image streams are messy: people send blurry, dark or half-covere
 
 ![risk–coverage](results/risk_coverage.png)
 
-**Take-aways**
-1. Clean-test accuracy (100% here) says nothing about a citizen-science stream. One photo in nine gets a confident wrong answer.
+**What the results show**
+1. Clean-test accuracy (100% here) does not predict performance on a citizen-science stream. One photo in nine gets a confident wrong answer.
 2. Calibrating on clean validation data can make things worse under shift. Calibration has to be measured on the data the model will actually see.
 3. Ensembles help, but the biggest gain comes from making the "I can't tell" cases explicit: **image-quality and not-a-tick labels, which experts already give, are worth more than a better species head.**
 4. The design for a real system: route poor photos back to the citizen with a request for a better photo, reject non-ticks, answer confident usable photos, and send the remaining uncertain ones to an expert.
@@ -39,9 +39,12 @@ Citizen-science image streams are messy: people send blurry, dark or half-covere
 - Synthetic morphology. Real species differ in subtler features (festoons, scutum shape, palps), life stages and sexes, so the next step is the same protocol on real Report Tick photos with expert labels.
 - Add a detection stage (crop the tick before classifying), conformal prediction sets with coverage guarantees, and label-noise handling for crowd labels.
 
-## Run
+## Reproducing the results
+
 ```bash
-pip install -e .
-pytest -q          # 5 tests
-python run_all.py  # writes results/
+pip install -e . pytest
+pytest -q
+python run_all.py
 ```
+
+`run_all.py` takes about 6 minutes on a CPU and writes the tables and figure to `results/`.
