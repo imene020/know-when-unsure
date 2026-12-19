@@ -1,0 +1,110 @@
+{
+  "temperature": 0.3,
+  "clean_test": {
+    "baseline": {
+      "accuracy": 1.0,
+      "ECE": 0.003
+    },
+    "temperature scaled": {
+      "accuracy": 1.0,
+      "ECE": 0.0
+    },
+    "deep ensemble (3)": {
+      "accuracy": 1.0,
+      "ECE": 0.004
+    },
+    "triage model": {
+      "accuracy": 0.998,
+      "ECE": 0.01
+    }
+  },
+  "poor_photos": {
+    "baseline": {
+      "accuracy": 0.375,
+      "mean_confidence": 0.915,
+      "ECE": 0.541
+    },
+    "temperature scaled": {
+      "accuracy": 0.375,
+      "mean_confidence": 0.98,
+      "ECE": 0.608
+    },
+    "deep ensemble (3)": {
+      "accuracy": 0.483,
+      "mean_confidence": 0.814,
+      "ECE": 0.338
+    },
+    "triage model": {
+      "accuracy": 0.479,
+      "mean_confidence": 0.808,
+      "ECE": 0.338
+    }
+  },
+  "stream": {
+    "baseline": {
+      "answered_share": 0.729,
+      "accuracy_when_answered": 0.847,
+      "silent_errors_share_of_all_images": 0.112,
+      "wrong_species_given_to_non_ticks": 0.238,
+      "AURC": 0.279,
+      "selective_accuracy_at_80pct": 0.824
+    },
+    "temperature scaled": {
+      "answered_share": 0.743,
+      "accuracy_when_answered": 0.842,
+      "silent_errors_share_of_all_images": 0.117,
+      "wrong_species_given_to_non_ticks": 0.265,
+      "AURC": 0.18,
+      "selective_accuracy_at_80pct": 0.825
+    },
+    "deep ensemble (3)": {
+      "answered_share": 0.688,
+      "accuracy_when_answered": 0.899,
+      "silent_errors_share_of_all_images": 0.069,
+      "wrong_species_given_to_non_ticks": 0.159,
+      "AURC": 0.209,
+      "selective_accuracy_at_80pct": 0.848
+    },
+    "triage model": {
+      "answered_share": 0.594,
+      "accuracy_when_answered": 0.989,
+      "silent_errors_share_of_all_images": 0.007,
+      "wrong_species_given_to_non_ticks": 0.042,
+      "AURC": 0.072,
+      "selective_accuracy_at_80pct": 0.836
+    }
+  },
+  "detection_AUROC": {
+    "baseline: max-softmax flags non-tick": 0.829,
+    "baseline: max-softmax flags poor tick photo": 0.63,
+    "temperature scaled: max-softmax flags non-tick": 0.824,
+    "temperature scaled: max-softmax flags poor tick photo": 0.749,
+    "deep ensemble (3): max-softmax flags non-tick": 0.835,
+    "deep ensemble (3): max-softmax flags poor tick photo": 0.743,
+    "triage model: max-softmax flags non-tick": 0.866,
+    "triage model: max-softmax flags poor tick photo": 0.942,
+    "triage: not-a-tick head": 0.993,
+    "triage: quality head flags poor tick photo": 1.0
+  },
+  "triage_routing": {
+    "ask for a new photo": {
+      "share": 0.229,
+      "true_non_ticks": 19,
+      "true_poor_ticks": 256,
+      "good_ticks": 0
+    },
+    "not a tick": {
+      "share": 0.137,
+      "true_non_ticks": 154,
+      "true_poor_ticks": 10,
+      "good_ticks": 0
+    },
+    "species or expert": {
+      "share": 0.634,
+      "true_non_ticks": 16,
+      "true_poor_ticks": 1,
+      "good_ticks": 744
+    }
+  },
+  "runtime_s": 331
+}

@@ -1,0 +1,13 @@
+[project]
+name = "know-when-unsure"
+version = "0.1.0"
+description = "Tick species ID from citizen photos with calibration, ensembles, quality triage and abstention (PyTorch)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pillow", "scikit-learn", "torch", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tickunsure"]
